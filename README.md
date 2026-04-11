@@ -37,7 +37,8 @@ The following diagram illustrates the internal state machine of the AutoStream A
 ![image alt](https://github.com/Siddharth5723/social-to-lead-Agentic-Workflow/blob/a2e8f1fb2b2e2d4f7f854efbc864fda19d54db43/shapes%20at%2026-04-12%2001.07.59.png)
 
 
-5. WhatsApp Deployment
+5. WhatsApp Deployment:
+   
 To deploy this agent on WhatsApp, I would use the Meta Graph API or Twilio Messaging API combined with a Webhook architecture:
 
 Webhook Endpoint: I would develop a FastAPI/Flask server that exposes a POST endpoint (e.g., /webhook).
