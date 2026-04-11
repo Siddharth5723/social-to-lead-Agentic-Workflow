@@ -13,7 +13,6 @@ from manager import setup_vector_store
 
 load_dotenv()
 
-# Required function from your assignment
 def mock_lead_capture(name, email, platform):
     print(f"\n[INTERNAL SYSTEM] Lead captured successfully: {name}, {email}, {platform}")
 
