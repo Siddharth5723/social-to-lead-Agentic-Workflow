@@ -11,13 +11,16 @@ Environment Setup:
 Create a .env file in the root directory and add your API key:
 
 Plaintext
+
 GOOGLE_API_KEY=your_gemini_api_key
 
 Install Dependencies:
+
 Bash
 pip install -r requirements.txt
 
 Launch the Agent:
+
 Bash
 python agent.py
 
@@ -30,6 +33,7 @@ State is managed using a centralized TypedDict that stores the conversation hist
 
 3. Workflow Diagram
 The following diagram illustrates the internal state machine of the AutoStream AI Agent, built with LangGraph. It shows how the Core Loop uses the LLM to classify intent, how the Router directs the flow to specialized tools, and how the Persistence Layer maintains context across iterations.
+'''mermaid
 %%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e1f5fe', 'edgeLabelBackground':'#ffffff', 'tertiaryColor': '#fff'}}}%%
 graph TD
     %% Define Nodes
@@ -79,10 +83,11 @@ graph TD
     style EndNode fill:#f44336,stroke:#333,stroke-width:2px,color:white
     style Router fill:#fff9c4,stroke:#333,stroke-width:2px
     style MemorySaver fill:#e1bee7,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5
+   '''
 
 
 
-4. WhatsApp Deployment
+5. WhatsApp Deployment
 To deploy this agent on WhatsApp, I would use the Meta Graph API or Twilio Messaging API combined with a Webhook architecture:
 
 Webhook Endpoint: I would develop a FastAPI/Flask server that exposes a POST endpoint (e.g., /webhook).
