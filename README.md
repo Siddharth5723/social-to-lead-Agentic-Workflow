@@ -33,58 +33,8 @@ State is managed using a centralized TypedDict that stores the conversation hist
 
 3. Workflow Diagram
 The following diagram illustrates the internal state machine of the AutoStream AI Agent, built with LangGraph. It shows how the Core Loop uses the LLM to classify intent, how the Router directs the flow to specialized tools, and how the Persistence Layer maintains context across iterations.
-'''mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e1f5fe', 'edgeLabelBackground':'#ffffff', 'tertiaryColor': '#fff'}}}%%
-graph TD
-    %% Define Nodes
-    Start((Start))
-    User[User Input]
-    
-    subgraph "Core Agentic Loop"
-        ClassifierNode(intent_node<br/><i>LLM Classifier</i>)
-        Router{router<br/><i>Logic Gate</i>}
-    end
-    
-    subgraph "Tool Execution"
-        RAGNode(rag_node<br/><i>RAG Pipeline / FAISS</i>)
-        LeadNode(lead_node<br/><i>Lead Capture / Info Extraction</i>)
-        GeneralNode(general_node<br/><i>General Chat LLM</i>)
-    end
-    
-    EndNode((End))
 
-    %% Define Edges & Flow
-    Start --> User
-    User -->|'thread_id' config| ClassifierNode
-    
-    ClassifierNode -->|Updates State<br/>'intent'| Router
-    
-    %% Routing Logic
-    Router -->|'INQUIRY'| RAGNode
-    Router -->|'LEAD'| LeadNode
-    Router -->|'GENERAL_CHAT'| GeneralNode
-    
-    %% Tool Output back to user
-    RAGNode -->|Updates State<br/>'messages'| EndNode
-    LeadNode -->|Updates State<br/>'messages'| EndNode
-    GeneralNode -->|Updates State<br/>'messages'| EndNode
-    
-    %% Persistence Layer
-    subgraph "Persistence (Short-Term Memory)"
-        Memory Saver[(MemorySaver<br/>Checkpointer)]
-    end
-    
-    ClassifierNode -.->|Reads/Writes<br/>State| MemorySaver
-    RAGNode -.->|Writes State| MemorySaver
-    LeadNode -.->|Writes State| MemorySaver
-    GeneralNode -.->|Writes State| MemorySaver
-    
-    style Start fill:#4caf50,stroke:#333,stroke-width:2px,color:white
-    style EndNode fill:#f44336,stroke:#333,stroke-width:2px,color:white
-    style Router fill:#fff9c4,stroke:#333,stroke-width:2px
-    style MemorySaver fill:#e1bee7,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5
-   '''
-
+![image alt](https://github.com/Siddharth5723/social-to-lead-Agentic-Workflow/blob/a2e8f1fb2b2e2d4f7f854efbc864fda19d54db43/shapes%20at%2026-04-12%2001.07.59.png)
 
 
 5. WhatsApp Deployment
